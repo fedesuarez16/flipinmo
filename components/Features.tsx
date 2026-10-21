@@ -1,3 +1,5 @@
+import SectionCTA from './SectionCTA'
+
 const features = [
   {
     title: 'Funnel Inteligente',
@@ -85,6 +87,7 @@ export default function Features() {
             </div>
           ))}
         </div>
+        <SectionCTA align="center" className="mt-16" />
       </div>
     </section>
   )

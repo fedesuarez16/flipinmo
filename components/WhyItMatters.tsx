@@ -1,3 +1,5 @@
+import SectionCTA from './SectionCTA'
+
 const stats = [
   {
     value: '78%',
@@ -161,6 +163,7 @@ export default function WhyItMatters() {
               reduce la probabilidad de cierre un 1,5%.{' '}
               <span className="text-neutral-500">— Velocify / Kixie</span>
             </div>
+            <SectionCTA className="mt-8" />
           </div>
         </div>
       </div>

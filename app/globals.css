@@ -401,3 +401,114 @@ body {
   .animate-pipe-kpi-2-new,
   .animate-pipe-kpi-3-new { opacity: 1; }
 }
+
+/* Hero — conversación animada (lead → respuesta → calificación → visita) */
+@keyframes hero-msg-1 {
+  0%, 3%    { opacity: 0; transform: translateY(6px); }
+  7%, 92%   { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes hero-msg-2 {
+  0%, 20%   { opacity: 0; transform: translateY(6px); }
+  24%, 92%  { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes hero-msg-3 {
+  0%, 36%   { opacity: 0; transform: translateY(6px); }
+  40%, 92%  { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes hero-msg-4 {
+  0%, 56%   { opacity: 0; transform: translateY(6px); }
+  60%, 92%  { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+@keyframes hero-msg-5 {
+  0%, 68%   { opacity: 0; transform: translateY(6px); }
+  72%, 92%  { opacity: 1; transform: translateY(0); }
+  97%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes hero-typing {
+  0%, 9%    { opacity: 0; }
+  11%, 19%  { opacity: 1; }
+  21%, 45%  { opacity: 0; }
+  47%, 55%  { opacity: 1; }
+  57%, 100% { opacity: 0; }
+}
+@keyframes hero-online {
+  0%, 9%    { opacity: 1; }
+  11%, 19%  { opacity: 0; }
+  21%, 45%  { opacity: 1; }
+  47%, 55%  { opacity: 0; }
+  57%, 100% { opacity: 1; }
+}
+
+@keyframes hero-status-1 {
+  0%, 40%   { opacity: 1; }
+  44%, 94%  { opacity: 0; }
+  98%, 100% { opacity: 1; }
+}
+@keyframes hero-status-2 {
+  0%, 40%   { opacity: 0; }
+  44%, 74%  { opacity: 1; }
+  78%, 100% { opacity: 0; }
+}
+@keyframes hero-status-3 {
+  0%, 74%   { opacity: 0; }
+  78%, 92%  { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+
+@keyframes hero-badge-1 {
+  0%, 22%   { opacity: 0; transform: translateY(6px) scale(0.95); }
+  27%, 92%  { opacity: 1; transform: translateY(0) scale(1); }
+  97%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+@keyframes hero-badge-2 {
+  0%, 76%   { opacity: 0; transform: translateY(6px) scale(0.95); }
+  81%, 92%  { opacity: 1; transform: translateY(0) scale(1); }
+  97%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+}
+
+.animate-hero-msg-1    { animation: hero-msg-1 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-msg-2    { animation: hero-msg-2 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-msg-3    { animation: hero-msg-3 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-msg-4    { animation: hero-msg-4 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-msg-5    { animation: hero-msg-5 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-typing   { animation: hero-typing 14s linear infinite; opacity: 0; }
+.animate-hero-online   { animation: hero-online 14s linear infinite; }
+.animate-hero-status-1 { animation: hero-status-1 14s ease-in-out infinite; }
+.animate-hero-status-2 { animation: hero-status-2 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-status-3 { animation: hero-status-3 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-badge-1  { animation: hero-badge-1 14s ease-in-out infinite; opacity: 0; }
+.animate-hero-badge-2  { animation: hero-badge-2 14s ease-in-out infinite; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-msg-1,
+  .animate-hero-msg-2,
+  .animate-hero-msg-3,
+  .animate-hero-msg-4,
+  .animate-hero-msg-5,
+  .animate-hero-typing,
+  .animate-hero-online,
+  .animate-hero-status-1,
+  .animate-hero-status-2,
+  .animate-hero-status-3,
+  .animate-hero-badge-1,
+  .animate-hero-badge-2 {
+    animation: none;
+  }
+  .animate-hero-msg-1,
+  .animate-hero-msg-2,
+  .animate-hero-msg-3,
+  .animate-hero-msg-4,
+  .animate-hero-msg-5,
+  .animate-hero-online,
+  .animate-hero-status-3,
+  .animate-hero-badge-1,
+  .animate-hero-badge-2 { opacity: 1; transform: none; }
+  .animate-hero-typing,
+  .animate-hero-status-1,
+  .animate-hero-status-2 { opacity: 0; }
+}

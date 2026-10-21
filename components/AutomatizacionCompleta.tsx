@@ -1,3 +1,5 @@
+import SectionCTA from './SectionCTA'
+
 const stages = [
   {
     label: 'Contacto',
@@ -146,6 +148,7 @@ export default function AutomatizacionCompleta() {
                 </li>
               ))}
             </ul>
+            <SectionCTA className="mt-10" />
           </div>
 
           {/* Animated card — right on desktop */}

@@ -1,3 +1,5 @@
+import SectionCTA from './SectionCTA'
+
 const leads = [
   {
     initials: 'LM',
@@ -268,6 +270,7 @@ export default function CommandCenter() {
               </p>
             </div>
           </div>
+          <SectionCTA align="center" className="mt-14" />
         </div>
       </div>
     </section>

@@ -1,3 +1,5 @@
+import SectionCTA from './SectionCTA'
+
 const steps = [
   {
     n: '1',
@@ -80,6 +82,7 @@ export default function FunnelInteligente() {
                 </li>
               ))}
             </ul>
+            <SectionCTA className="mt-10" />
           </div>
 
           {/* Animated card */}

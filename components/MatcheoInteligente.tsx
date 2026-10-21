@@ -1,3 +1,5 @@
+import SectionCTA from './SectionCTA'
+
 const inventory = [
   {
     title: 'Loft Palermo Soho',
@@ -201,6 +203,7 @@ export default function MatcheoInteligente() {
                 </li>
               ))}
             </ul>
+            <SectionCTA className="mt-10" />
           </div>
         </div>
       </div>

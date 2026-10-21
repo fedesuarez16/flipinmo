@@ -2,14 +2,13 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { WAITLIST_URL } from './SectionCTA'
 
 const navLinks = [
   { href: '#producto', label: 'Producto' },
   { href: '#empresa', label: 'Empresa' },
   { href: '#contacto', label: 'Contacto' },
 ]
-
-const WAITLIST_URL = 'https://tally.so/r/oblMg1'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
