@@ -22,8 +22,6 @@ const columns = [
   {
     title: 'Empresa',
     links: [
-      { label: 'Sobre Flip', href: '#empresa' },
-      { label: 'Casos de éxito', href: '#empresa' },
       { label: 'Contacto', href: '#contacto' },
     ],
   },

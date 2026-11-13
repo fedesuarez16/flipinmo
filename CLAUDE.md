@@ -18,7 +18,7 @@ There is no test runner configured.
 ## Architecture
 
 - **Next.js 14 App Router** (`app/` directory), React 18, TypeScript (strict), Tailwind CSS.
-- `app/layout.tsx` is the root layout (loads the Inter font via `next/font/google` and exposes it as `--font-inter`); `app/page.tsx` composes the home route from `Header`, `Hero`, `Verticals`, `Features`, `CommandCenter`, `CaseStudy`, `CTA`, `Footer`.
+- `app/layout.tsx` is the root layout (loads the Inter font via `next/font/google` and exposes it as `--font-inter`); `app/page.tsx` composes the home route from `Header`, `Hero`, `Verticals`, `Features`, `CommandCenter`, `CTA`, `Footer`.
 - `CommandCenter.tsx` is the showpiece — a hand-built CRM dashboard mock (top bar + sidebar + leads list + AI suggestion panel + metrics) that markets Flip as "el primer copiloto de ventas y atención". If the user provides a real screenshot, swap the mock card for an `<Image>` rather than maintaining both.
 - Only `Header.tsx` is a client component (`'use client'` for the mobile menu toggle); the rest are server components.
 - Path alias: `@/*` resolves to the repo root, so imports look like `@/components/Header`.

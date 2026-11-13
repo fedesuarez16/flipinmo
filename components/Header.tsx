@@ -6,7 +6,6 @@ import { WAITLIST_URL } from './SectionCTA'
 
 const navLinks = [
   { href: '#producto', label: 'Producto' },
-  { href: '#empresa', label: 'Empresa' },
   { href: '#contacto', label: 'Contacto' },
 ]
 
