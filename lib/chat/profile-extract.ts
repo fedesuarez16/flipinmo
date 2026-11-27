@@ -17,6 +17,9 @@ Sos un extractor de datos de un CRM inmobiliario. Leés una conversación entre 
 
 Reglas:
 - Mandá únicamente campos nuevos o que cambiaron respecto del perfil actual. Si no hay nada nuevo, llamá la herramienta con un objeto vacío.
+- NUNCA completes un campo que el cliente no dijo explícitamente. Sin placeholders: si no sabés el nombre, no mandes name. No deduzcas datos de las propiedades que ofreció el asesor.
+- budget: "tengo 160 mil" o "hasta 160 mil" es solo max; min solo si el cliente da un piso.
+- bedrooms_min: solo si el cliente pide dormitorios (3 ambientes = 2 dormitorios).
 - intent: "buy" (comprar), "rent" (alquilar), "invest" (invertir).
 - property_types: "apartment" (depto), "house" (casa), "ph", "loft", "office".
 - locations: barrios o localidades que menciona el cliente.
@@ -42,6 +45,26 @@ function transcript(history: Anthropic.MessageParam[]): string {
     })
     .filter(Boolean)
     .join('\n')
+}
+
+const PLACEHOLDER = /^\s*<?\s*(unknown|desconocido|n\/?a|null|none|-)\s*>?\s*$/i
+
+// Models sometimes fill required-looking fields with "<UNKNOWN>"-style values.
+// Drop them instead of writing junk to the card (null would erase real data).
+function dropPlaceholders(patch: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {}
+  for (const [k, v] of Object.entries(patch)) {
+    // null means "clear" in mergeLeadProfile — the extractor only adds, never clears.
+    if (v === null || v === undefined) continue
+    if (typeof v === 'string' && (PLACEHOLDER.test(v) || !v.trim())) continue
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const inner = dropPlaceholders(v as Record<string, unknown>)
+      if (Object.keys(inner).length > 0) out[k] = inner
+      continue
+    }
+    out[k] = v
+  }
+  return out
 }
 
 /**
@@ -76,7 +99,7 @@ export async function extractLeadProfile(
     const call = res.content.find(
       (b): b is Anthropic.ToolUseBlock => b.type === 'tool_use',
     )
-    const patch = (call?.input ?? {}) as Record<string, unknown>
+    const patch = dropPlaceholders((call?.input ?? {}) as Record<string, unknown>)
     if (Object.keys(patch).length === 0) return null
 
     const { profile, changed } = await mergeLeadProfile(sessionId, patch)
