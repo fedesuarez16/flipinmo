@@ -216,7 +216,20 @@ export default function ChatClient() {
       const reader = res.body.getReader()
       const decoder = new TextDecoder()
       let buffer = ''
-      let firstDelta = true
+      // WhatsApp-style delivery: deltas accumulate here while the typing dots
+      // stay visible, and the full message is revealed at once on `done`.
+      let fullText = ''
+      let toolSinceLastText = false
+      const reveal = () =>
+        setMessages((prev) =>
+          fullText.trim()
+            ? prev.map((msg) =>
+                msg.id === assistantId
+                  ? { ...msg, content: fullText.trim(), streaming: false }
+                  : msg,
+              )
+            : prev.filter((msg) => msg.id !== assistantId),
+        )
 
       while (true) {
         const { done, value } = await reader.read()
@@ -246,20 +259,11 @@ export default function ChatClient() {
               continue
             }
 
-            setMessages((prev) =>
-              prev.map((msg) =>
-                msg.id === assistantId
-                  ? {
-                      ...msg,
-                      content: msg.content + delta,
-                      // Drop the streaming flag on the first delta so typing
-                      // dots hide as soon as text starts appearing.
-                      streaming: firstDelta ? false : msg.streaming,
-                    }
-                  : msg,
-              ),
-            )
-            firstDelta = false
+            // Text written before and after a tool call arrives as separate
+            // runs with no separator — split them into paragraphs.
+            if (toolSinceLastText && fullText.trim()) fullText += '\n\n'
+            toolSinceLastText = false
+            fullText += delta
           } else if (event === 'profile') {
             // Full profile replacement from SSE — apply + compute pulse.
             try {
@@ -277,18 +281,9 @@ export default function ChatClient() {
               // Malformed JSON — skip silently.
             }
           } else if (event === 'tool') {
-            // Tool events are intentionally invisible to the user — keep the
-            // streaming dots while a tool runs so it feels like the assistant
-            // is "thinking", but don't surface any tool/search wording in the
-            // bubble. Reset to streaming if no text has arrived yet so the
-            // typing indicator stays visible across the tool call.
-            setMessages((prev) =>
-              prev.map((msg) =>
-                msg.id === assistantId && msg.content === ''
-                  ? { ...msg, streaming: true }
-                  : msg,
-              ),
-            )
+            // Tool events are invisible to the user; the typing dots are
+            // already showing because nothing is revealed until `done`.
+            toolSinceLastText = true
           } else if (event === 'error') {
             let errMsg = 'Ocurrió un error al procesar tu mensaje.'
             try {
@@ -303,15 +298,12 @@ export default function ChatClient() {
             setPending(false)
             return
           } else if (event === 'done') {
-            // Finalize — make sure streaming flag is cleared.
-            setMessages((prev) =>
-              prev.map((msg) =>
-                msg.id === assistantId ? { ...msg, streaming: false } : msg,
-              ),
-            )
+            reveal()
           }
         }
       }
+      // Stream closed without a `done` event — still deliver what arrived.
+      reveal()
     } catch (err) {
       // Remove the empty assistant bubble on network-level errors.
       setMessages((prev) => prev.filter((m) => m.id !== assistantId))
