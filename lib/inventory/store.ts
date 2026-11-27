@@ -67,7 +67,12 @@ export async function listItems(
   }
 
   if (filters.location) {
-    q = q.ilike('location', `%${filters.location}%`)
+    // Vowels → single-char wildcard so "Vicente Lopez" matches "Vicente López".
+    const loose = filters.location
+      .trim()
+      .replace(/[%_,()]/g, ' ')
+      .replace(/[aeiouáéíóúü]/gi, '_')
+    q = q.ilike('location', `%${loose}%`)
   }
 
   if (filters.minPrice !== undefined) {

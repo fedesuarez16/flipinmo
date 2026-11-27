@@ -25,11 +25,12 @@ export const TOOL_DEFINITIONS: Anthropic.Tool[] = [
         },
         type: {
           type: 'string',
-          description: 'Tipo de ítem, p. ej. "apartment", "house", "local", "vehicle".',
+          description: 'Tipo de propiedad: "apartment" (departamento), "house" (casa) o "ph".',
         },
         location: {
           type: 'string',
-          description: 'Filtro por ubicación (ilike parcial).',
+          description:
+            'Localidad, barrio o partido (p. ej. "Carapachay", "Vicente López", "Villa Adelina", "Colegiales", "CABA", "Zona Norte"). Coincidencia parcial, ignora tildes.',
         },
         min_price: {
           type: 'number',
@@ -192,6 +193,7 @@ export async function runTool(
       minPrice: args.min_price,
       maxPrice: args.max_price,
       bedrooms: args.bedrooms,
+      status: 'available',
       limit: 8,
     })
 
@@ -204,8 +206,10 @@ export async function runTool(
         location: item.location,
         price: item.price,
         currency: item.currency,
+        ambientes: item.meta?.ambientes ?? null,
         bedrooms: item.bedrooms,
         area_m2: item.area_m2,
+        apto_credito: item.meta?.apto_credito ?? null,
         status: item.status,
       })),
     }

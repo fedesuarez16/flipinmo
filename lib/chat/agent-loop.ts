@@ -12,6 +12,7 @@ import {
   writeFollowups,
 } from '@/lib/chat/sse'
 import { TOOL_DEFINITIONS, runTool, type ToolOutcome } from '@/lib/chat/tools'
+import { extractLeadProfile } from '@/lib/chat/profile-extract'
 import type Anthropic from '@anthropic-ai/sdk'
 
 // ─── Types ────────────────────────────────────────────────────────────────────
@@ -53,6 +54,10 @@ export async function runAgent({
   // between turns, but must stay stable across iterations within a single turn.
   const systemPrompt = await getSystemPrompt()
 
+  // Whether the model itself called update_lead_profile this turn. If not, a
+  // forced extraction pass fills the CRM card before closing the stream.
+  let profileToolCalled = false
+
   for (let iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
     const anthropic = getAnthropic()
     let sdkStream: ReturnType<typeof anthropic.messages.stream>
@@ -89,7 +94,16 @@ export async function runAgent({
           'assistant',
           final.content as Parameters<typeof appendMessage>[2],
         )
+        // Reveal the reply first; the client keeps reading the stream after
+        // `done`, so the extracted profile lands on the card right after.
         writeDone(controller)
+        if (!profileToolCalled) {
+          const extracted = await extractLeadProfile(sessionId, [
+            ...history,
+            { role: 'assistant', content: final.content },
+          ])
+          if (extracted) writeProfile(controller, extracted)
+        }
         return
       }
 
@@ -105,6 +119,7 @@ export async function runAgent({
       const toolResults: Anthropic.ToolResultBlockParam[] = []
 
       for (const tu of toolUseBlocks) {
+        if (tu.name === 'update_lead_profile') profileToolCalled = true
         writeTool(controller, tu.name, 'running')
         console.log(`[agent-loop] tool call: ${tu.name}`, JSON.stringify(tu.input))
 
