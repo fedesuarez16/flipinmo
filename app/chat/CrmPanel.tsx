@@ -1,7 +1,7 @@
 'use client'
 
 import {
-  HiOutlineEllipsisHorizontal,
+  HiOutlinePencilSquare,
   HiOutlinePhone,
   HiOutlineEnvelope,
   HiOutlineMapPin,
@@ -91,11 +91,10 @@ export default function CrmPanel({
         <button
           type="button"
           onClick={onOpenPrompt}
-          aria-label="Editar prompt del agente"
-          title="Editar prompt del agente"
-          className="rounded-md p-1.5 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-ink"
+          className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85"
         >
-          <HiOutlineEllipsisHorizontal className="h-5 w-5" />
+          <HiOutlinePencilSquare className="h-4 w-4" aria-hidden />
+          Editar prompt
         </button>
       </div>
 

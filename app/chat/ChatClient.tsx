@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { HiOutlinePencilSquare } from 'react-icons/hi2'
 import type { Followup, LeadProfile } from '@/lib/chat/profile-types'
 import CrmPanel from './CrmPanel'
 import Modal from './Modal'
@@ -385,9 +386,10 @@ export default function ChatClient() {
             <button
               type="button"
               onClick={() => setPromptOpen(true)}
-              className="text-xs text-white/70 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full bg-beige-200 px-4 py-2 text-sm font-medium text-ink shadow-sm transition-colors hover:bg-beige-100"
             >
-              Editar prompt
+              <HiOutlinePencilSquare className="h-4 w-4" aria-hidden />
+              Editar prompt del agente
             </button>
             <button
               type="button"

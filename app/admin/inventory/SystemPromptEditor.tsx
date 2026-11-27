@@ -8,10 +8,7 @@ type PromptResponse = {
   isDefault: boolean
 }
 
-const PASSWORD_STORAGE_KEY = 'flip-admin-password'
-
 export function SystemPromptEditor({ embedded = false }: { embedded?: boolean } = {}) {
-  const [password, setPassword] = useState<string>('')
   const [draft, setDraft] = useState<string>('')
   const [savedValue, setSavedValue] = useState<string>('')
   const [defaultValue, setDefaultValue] = useState<string>('')
@@ -48,13 +45,7 @@ export function SystemPromptEditor({ embedded = false }: { embedded?: boolean } 
 
   useEffect(() => {
     void load()
-    setPassword(window.localStorage.getItem(PASSWORD_STORAGE_KEY) ?? '')
   }, [load])
-
-  const authHeaders = (): Record<string, string> => {
-    window.localStorage.setItem(PASSWORD_STORAGE_KEY, password)
-    return password ? { 'x-admin-password': password } : {}
-  }
 
   const dirty = draft !== savedValue
   const trimmedEmpty = draft.trim().length === 0
@@ -66,7 +57,7 @@ export function SystemPromptEditor({ embedded = false }: { embedded?: boolean } 
     try {
       const res = await fetch('/api/admin/system-prompt', {
         method: 'PUT',
-        headers: { 'content-type': 'application/json', ...authHeaders() },
+        headers: { 'content-type': 'application/json' },
         body: JSON.stringify({ prompt: draft }),
       })
       const json = (await res.json()) as
@@ -99,10 +90,7 @@ export function SystemPromptEditor({ embedded = false }: { embedded?: boolean } 
     setRestoring(true)
     setFeedback(null)
     try {
-      const res = await fetch('/api/admin/system-prompt', {
-        method: 'DELETE',
-        headers: authHeaders(),
-      })
+      const res = await fetch('/api/admin/system-prompt', { method: 'DELETE' })
       const json = (await res.json()) as
         | { ok: true; current: string }
         | { error: string }
@@ -174,17 +162,6 @@ export function SystemPromptEditor({ embedded = false }: { embedded?: boolean } 
         placeholder={loading ? 'Cargando prompt…' : 'Escribí el prompt acá…'}
         className="w-full rounded-xl border border-beige-200 bg-white p-3 font-mono text-xs leading-relaxed text-ink placeholder-neutral-400 focus:border-beige-400 focus:outline-none focus:ring-2 focus:ring-beige-200 resize-y disabled:bg-neutral-50 disabled:text-neutral-400"
       />
-
-      <label className="mt-3 flex items-center gap-2 text-xs text-neutral-500">
-        Contraseña de admin
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          autoComplete="current-password"
-          className="w-44 rounded-lg border border-beige-200 px-2 py-1 text-xs text-ink focus:border-beige-400 focus:outline-none"
-        />
-      </label>
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <button
