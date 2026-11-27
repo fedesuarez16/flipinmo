@@ -10,6 +10,15 @@ export const dynamic = 'force-dynamic'
 
 const MAX_PROMPT_LENGTH = 32_000
 
+// Writes are reachable from the public /chat demo, so they require the
+// ADMIN_PASSWORD env var (sent as `x-admin-password`) when it is set.
+function rejectUnauthorized(req: Request): Response | null {
+  const expected = process.env.ADMIN_PASSWORD?.trim()
+  if (!expected) return null
+  if (req.headers.get('x-admin-password') === expected) return null
+  return Response.json({ error: 'Contraseña incorrecta.' }, { status: 401 })
+}
+
 // ─── GET /api/admin/system-prompt ─────────────────────────────────────────────
 // Returns the current effective prompt + the hardcoded default so the UI can
 // offer a "restore default" action.
@@ -36,6 +45,9 @@ export async function GET(): Promise<Response> {
 // Saves the prompt as the new active system message for the chat agent.
 
 export async function PUT(req: Request): Promise<Response> {
+  const denied = rejectUnauthorized(req)
+  if (denied) return denied
+
   let body: unknown
   try {
     body = await req.json()
@@ -85,7 +97,10 @@ export async function PUT(req: Request): Promise<Response> {
 // ─── DELETE /api/admin/system-prompt ──────────────────────────────────────────
 // Removes the stored override, restoring the hardcoded default.
 
-export async function DELETE(): Promise<Response> {
+export async function DELETE(req: Request): Promise<Response> {
+  const denied = rejectUnauthorized(req)
+  if (denied) return denied
+
   try {
     await deleteSetting(SYSTEM_PROMPT_KEY)
     return Response.json({ ok: true, current: DEFAULT_SYSTEM_PROMPT })

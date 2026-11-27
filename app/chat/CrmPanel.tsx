@@ -20,6 +20,7 @@ interface Props {
   pulseFields: Set<string>
   followups: Followup[]
   turnCount: number
+  onOpenPrompt: () => void
 }
 
 // ─── Channel → icon + label ───────────────────────────────────────────────────
@@ -77,6 +78,7 @@ export default function CrmPanel({
   pulseFields,
   followups,
   turnCount,
+  onOpenPrompt,
 }: Props) {
   return (
     <div className="flex h-full flex-col border-l border-neutral-200 bg-cream">
@@ -88,7 +90,9 @@ export default function CrmPanel({
         </div>
         <button
           type="button"
-          aria-label="Más acciones"
+          onClick={onOpenPrompt}
+          aria-label="Editar prompt del agente"
+          title="Editar prompt del agente"
           className="rounded-md p-1.5 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-ink"
         >
           <HiOutlineEllipsisHorizontal className="h-5 w-5" />

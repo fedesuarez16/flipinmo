@@ -210,6 +210,7 @@ export async function runTool(
         bedrooms: item.bedrooms,
         area_m2: item.area_m2,
         apto_credito: item.meta?.apto_credito ?? null,
+        tour_360: item.meta?.tour_360 ?? null,
         status: item.status,
       })),
     }

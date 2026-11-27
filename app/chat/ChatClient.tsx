@@ -5,6 +5,9 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { Followup, LeadProfile } from '@/lib/chat/profile-types'
 import CrmPanel from './CrmPanel'
+import Modal from './Modal'
+import MessageText from './MessageText'
+import { SystemPromptEditor } from '@/app/admin/inventory/SystemPromptEditor'
 
 type Role = 'assistant' | 'user'
 
@@ -21,10 +24,10 @@ type Message = {
 const SESSION_STORAGE_KEY = 'flip-chat-session-id'
 
 const SUGGESTIONS = [
-  'Busco un 2 ambientes en Palermo',
-  '¿Qué tenés disponible hasta 150 mil dólares?',
+  'Busco un PH en Carapachay',
+  '¿Qué tenés disponible hasta 200 mil dólares?',
   'Necesito una casa con jardín en zona norte',
-  'Estoy mirando para invertir, ¿qué me recomendás?',
+  '¿Tenés algo apto crédito?',
 ]
 
 function generateSessionId(): string {
@@ -73,6 +76,10 @@ export default function ChatClient() {
 
   // ── Followups state (CRM panel) ────────────────────────────────────────────
   const [followups, setFollowups] = useState<Followup[]>([])
+
+  // ── Modals: system prompt editor + 360° tour viewer ────────────────────────
+  const [promptOpen, setPromptOpen] = useState(false)
+  const [tourUrl, setTourUrl] = useState<string | null>(null)
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -377,6 +384,13 @@ export default function ChatClient() {
           <div className="flex items-center gap-3">
             <button
               type="button"
+              onClick={() => setPromptOpen(true)}
+              className="text-xs text-white/70 transition-colors hover:text-white"
+            >
+              Editar prompt
+            </button>
+            <button
+              type="button"
               onClick={() => void resetConversation()}
               className="text-xs text-white/70 transition-colors hover:text-white"
             >
@@ -433,7 +447,11 @@ export default function ChatClient() {
             <div className="mx-auto max-w-3xl px-3 py-4 sm:px-4">
               <ul className="space-y-1.5">
                 {messages.map((msg) => (
-                  <MessageBubble key={msg.id} message={msg} />
+                  <MessageBubble
+                    key={msg.id}
+                    message={msg}
+                    onOpenTour={setTourUrl}
+                  />
                 ))}
 
                 {error && (
@@ -504,9 +522,33 @@ export default function ChatClient() {
             pulseFields={pulseFields}
             followups={followups}
             turnCount={messages.filter((m) => m.role === 'user').length}
+            onOpenPrompt={() => setPromptOpen(true)}
           />
         </aside>
       </main>
+
+      {promptOpen && (
+        <Modal title="Prompt del agente" onClose={() => setPromptOpen(false)}>
+          <SystemPromptEditor embedded />
+        </Modal>
+      )}
+
+      {tourUrl && (
+        <Modal
+          title="Recorrido virtual 360°"
+          onClose={() => setTourUrl(null)}
+          width="max-w-5xl"
+          bleed
+        >
+          <iframe
+            src={tourUrl}
+            title="Recorrido virtual 360°"
+            className="block h-[70vh] w-full border-0"
+            allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen"
+            allowFullScreen
+          />
+        </Modal>
+      )}
     </div>
   )
 }
@@ -518,7 +560,13 @@ function formatBubbleTime(ts: number): string {
   })
 }
 
-function MessageBubble({ message }: { message: Message }) {
+function MessageBubble({
+  message,
+  onOpenTour,
+}: {
+  message: Message
+  onOpenTour: (url: string) => void
+}) {
   const isUser = message.role === 'user'
   const time = message.createdAt ? formatBubbleTime(message.createdAt) : null
   const isEmptyStreaming = !isUser && message.streaming && !message.content
@@ -555,7 +603,7 @@ function MessageBubble({ message }: { message: Message }) {
           </div>
         ) : (
           <p className="whitespace-pre-wrap break-words pr-14 text-[14.2px] leading-snug text-neutral-800">
-            {message.content}
+            <MessageText text={message.content} onOpenTour={onOpenTour} />
           </p>
         )}
 
