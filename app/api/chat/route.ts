@@ -19,7 +19,20 @@ type ChatBody = {
 
 // ─── POST /api/chat — SSE streaming (agentic loop) ───────────────────────────
 
+// Kill switch: while true the agent never runs (no Anthropic calls).
+const DEMO_DISABLED = true
+
 export async function POST(req: Request): Promise<Response> {
+  if (DEMO_DISABLED) {
+    const stream = new ReadableStream<Uint8Array>({
+      start(controller) {
+        writeError(controller, 'La demo está desactivada por el momento.')
+        controller.close()
+      },
+    })
+    return new Response(stream, { headers: SSE_HEADERS })
+  }
+
   let body: ChatBody
   try {
     body = (await req.json()) as ChatBody
