@@ -17,6 +17,7 @@ type Plan = {
   tagline: string
   audience: string
   includes?: string
+  price: number
   featured?: boolean
   groups: Group[]
 }
@@ -24,6 +25,7 @@ type Plan = {
 const plans: Plan[] = [
   {
     name: 'Esencial',
+    price: 120,
     tagline: 'Ordená tus leads y tu cartera',
     audience:
       'Para la inmobiliaria que hoy maneja sus consultas en WhatsApp y planillas, y busca propiedades portal por portal.',
@@ -51,6 +53,7 @@ const plans: Plan[] = [
   },
   {
     name: 'Profesional',
+    price: 220,
     tagline: 'Automatizá el seguimiento y la búsqueda',
     audience: 'Para el equipo que pierde consultas por no llegar a responder a tiempo.',
     includes: 'Todo lo del Esencial, y además:',
@@ -82,6 +85,7 @@ const plans: Plan[] = [
   },
   {
     name: 'Premium',
+    price: 280,
     tagline: 'Tu inmobiliaria en piloto automático',
     audience: 'Para la inmobiliaria que quiere que la operación funcione sola, de punta a punta.',
     includes: 'Todo lo del Profesional, y además:',
@@ -146,7 +150,7 @@ function PlanCard({ plan }: { plan: Plan }) {
       <p className={`mt-3 text-sm leading-relaxed ${dark ? 'text-neutral-300' : 'text-neutral-600'}`}>{plan.audience}</p>
 
       <p className="mt-6 flex items-baseline gap-1">
-        <span className="text-4xl font-semibold tracking-tight">$___</span>
+        <span className="text-4xl font-semibold tracking-tight">US${plan.price}</span>
         <span className={`text-sm ${dark ? 'text-neutral-400' : 'text-neutral-500'}`}>/ mes</span>
       </p>
 
@@ -192,8 +196,8 @@ function PlanCard({ plan }: { plan: Plan }) {
 export default function InmobiliariasPlanesPage() {
   return (
     <main className="min-h-screen bg-cream">
-      <header className="mx-auto flex max-w-7xl items-center px-4 py-6 sm:px-6 lg:px-8">
-        <Image src="/logo.png" alt="Flip" width={96} height={32} className="h-8 w-auto" priority />
+      <header className="mx-auto flex max-w-7xl items-center px-4 py-2 sm:px-6 lg:px-8">
+        <Image src="/logo.png" alt="Flip" width={240} height={240} className="h-24 w-auto" priority />
       </header>
 
       <section className="mx-auto max-w-7xl px-4 pb-24 pt-10 sm:px-6 sm:pt-16 lg:px-8">
