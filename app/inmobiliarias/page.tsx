@@ -193,6 +193,126 @@ function PlanCard({ plan }: { plan: Plan }) {
   )
 }
 
+// `from` = index of the first plan that includes the feature (0 Esencial, 1 Profesional, 2 Premium).
+const comparison: { title: string; rows: { label: string; from: number }[] }[] = [
+  {
+    title: 'Leads y WhatsApp',
+    rows: [
+      { label: 'Kanban de leads con columnas propias', from: 0 },
+      { label: 'Vista de tabla con filtros', from: 0 },
+      { label: 'Bandeja de WhatsApp integrada', from: 0 },
+      { label: 'Ficha de cada lead', from: 0 },
+      { label: 'Agrupación de campañas por propiedad', from: 0 },
+      { label: 'Acceso con contraseña para el equipo', from: 0 },
+    ],
+  },
+  {
+    title: 'Propiedades y portales',
+    rows: [
+      { label: 'Búsqueda multiportal (Zonaprop, Argenprop, ML, InmoBúsqueda, RE/MAX)', from: 0 },
+      { label: 'Inventario unificado sin duplicados', from: 0 },
+      { label: 'Fotos, mapa y filtros combinables', from: 0 },
+      { label: 'Zonas dibujadas en el mapa y barrios cerrados', from: 1 },
+      { label: 'Indicadores de precio y antigüedad del aviso', from: 1 },
+      { label: 'Fuentes propias: webs de inmobiliarias', from: 2 },
+      { label: 'Bot de limpieza de avisos vendidos o dados de baja', from: 2 },
+    ],
+  },
+  {
+    title: 'Inteligencia artificial',
+    rows: [
+      { label: 'Agente de IA en WhatsApp 24/7', from: 1 },
+      { label: 'Seguimientos automáticos en varios toques', from: 1 },
+      { label: 'Automatizaciones con plantillas a medida', from: 1 },
+      { label: 'Sugerencia de respuesta en cada chat', from: 1 },
+      { label: 'Re-análisis del lead con IA', from: 1 },
+      { label: 'Pausar o reactivar el bot por contacto', from: 1 },
+      { label: 'Copiloto IA para buscar en lenguaje natural', from: 1 },
+      { label: 'Asistente interno que conoce tu cartera', from: 2 },
+      { label: 'Base de conocimiento propia', from: 2 },
+    ],
+  },
+  {
+    title: 'Clientes y ventas',
+    rows: [
+      { label: 'Campañas activas por pauta publicitaria', from: 1 },
+      { label: 'Fichas con tu marca, en carpetas', from: 1 },
+      { label: 'Selecciones por link con aviso de apertura', from: 1 },
+      { label: 'Rueda de búsquedas (matching) con todo el mercado', from: 2 },
+      { label: 'Agenda con Google Calendar por asesor', from: 2 },
+      { label: 'Tipos de evento con responsable', from: 2 },
+    ],
+  },
+  {
+    title: 'Métricas y control',
+    rows: [
+      { label: 'Panel de métricas e historial de búsquedas', from: 2 },
+      { label: 'Control del gasto de IA y del sistema', from: 2 },
+    ],
+  },
+]
+
+function ComparisonTable() {
+  return (
+    <div className="mt-24">
+      <div className="mx-auto max-w-2xl text-center">
+        <p className="font-serif text-base italic text-beige-500">— Comparativa</p>
+        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          Plan por plan,{' '}
+          <span className="font-serif font-normal italic text-beige-500">cara a cara</span>.
+        </h2>
+      </div>
+
+      <div className="mt-12 overflow-x-auto rounded-2xl border border-beige-200 bg-white">
+        <table className="w-full min-w-[640px] text-left text-sm">
+          <thead>
+            <tr className="border-b border-beige-200">
+              <th className="px-6 py-5 font-medium text-neutral-500">Funcionalidad</th>
+              {plans.map((plan) => (
+                <th
+                  key={plan.name}
+                  className={`w-36 px-4 py-5 text-center ${plan.featured ? 'bg-ink text-white' : 'text-ink'}`}
+                >
+                  <span className="block font-semibold">{plan.name}</span>
+                  <span className={`block text-xs font-normal ${plan.featured ? 'text-neutral-400' : 'text-neutral-500'}`}>
+                    US${plan.price} / mes
+                  </span>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          {comparison.map((group) => (
+            <tbody key={group.title}>
+              <tr className="bg-cream">
+                <th colSpan={plans.length + 1} className="px-6 py-3 text-xs font-medium uppercase tracking-wider text-neutral-500">
+                  {group.title}
+                </th>
+              </tr>
+              {group.rows.map((row) => (
+                <tr key={row.label} className="border-t border-beige-100">
+                  <td className="px-6 py-3 text-neutral-700">{row.label}</td>
+                  {plans.map((plan, i) => (
+                    <td key={plan.name} className={`px-4 py-3 ${plan.featured ? 'bg-neutral-50' : ''}`}>
+                      {i >= row.from ? (
+                        <span className="flex justify-center">
+                          <Check className="mt-0 text-beige-500" />
+                          <span className="sr-only">Incluido</span>
+                        </span>
+                      ) : (
+                        <span className="block text-center text-neutral-300" aria-label="No incluido">—</span>
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+    </div>
+  )
+}
+
 export default function InmobiliariasPlanesPage() {
   return (
     <main className="min-h-screen bg-cream">
@@ -217,6 +337,8 @@ export default function InmobiliariasPlanesPage() {
             <PlanCard key={plan.name} plan={plan} />
           ))}
         </div>
+
+        <ComparisonTable />
       </section>
     </main>
   )
