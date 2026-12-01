@@ -26,25 +26,29 @@ const plans: Plan[] = [
   {
     name: 'Esencial',
     price: 120,
-    tagline: 'Ordená tus leads y tu cartera',
-    audience:
-      'Para la inmobiliaria que hoy maneja sus consultas en WhatsApp y planillas, y busca propiedades portal por portal.',
+    tagline: 'Tu CRM con un agente que responde solo',
+    audience: 'Para la inmobiliaria que hoy maneja sus consultas en WhatsApp y planillas.',
     groups: [
       {
-        title: 'Leads',
+        title: 'Agente de IA',
         items: [
-          'Tablero Kanban de leads: frío, tibio, caliente, llamada y visita. Columnas propias, con color y orden a tu gusto.',
+          'Agente de IA en WhatsApp: responde las 24 horas, califica al lead y lo mueve solo en el Kanban.',
+        ],
+      },
+      {
+        title: 'CRM de leads',
+        items: [
+          'Tablero Kanban: frío, tibio, caliente, llamada y visita.',
+          'Columnas propias, con color y orden a tu gusto arrastrando.',
           'Vista de tabla para ver y filtrar todos los leads de un vistazo.',
           'Bandeja de WhatsApp integrada, con búsqueda por nombre o teléfono.',
           'Ficha de cada lead: contacto, propiedad de interés, estado y actividad.',
         ],
       },
       {
-        title: 'Propiedades',
+        title: 'Propiedades y equipo',
         items: [
-          'Búsqueda en Zonaprop, Argenprop, MercadoLibre, InmoBúsqueda y RE/MAX a la vez, con un solo pedido.',
-          'Inventario unificado: un aviso es una sola tarjeta, aunque se repita en varios portales o cambie de precio. Tus propiedades propias, en el mismo lugar.',
-          'Galería de fotos, mapa con la ubicación y filtros por zona, portal, operación y tipo.',
+          'Catálogo de propiedades: alta, edición y ficha de cada una.',
           'Agrupación de campañas: junta las consultas por la misma propiedad, aunque la dirección esté escrita distinto.',
           'Acceso seguro con contraseña para todo el equipo.',
         ],
@@ -54,31 +58,40 @@ const plans: Plan[] = [
   {
     name: 'Profesional',
     price: 220,
-    tagline: 'Automatizá el seguimiento y la búsqueda',
-    audience: 'Para el equipo que pierde consultas por no llegar a responder a tiempo.',
+    tagline: 'Seguimiento automático y todo el mercado',
+    audience: 'Para el equipo que quiere seguir cada lead y encontrarle propiedad sin salir de Flip.',
     includes: 'Todo lo del Esencial, y además:',
     featured: true,
     groups: [
       {
-        title: 'Atención automática',
+        title: 'Seguimiento con IA',
         items: [
-          'Agente de IA en WhatsApp: responde las 24 horas, califica al lead y lo mueve solo en el Kanban.',
           'Seguimientos automáticos en varios toques, según qué tan caliente está el lead.',
           'Automatizaciones de mensajes con plantillas a medida.',
           'Sugerencia de respuesta con IA dentro de cada chat.',
-          'Re-análisis del lead con IA: relee la conversación y actualiza los datos del contacto.',
+          'Re-análisis del lead: la IA relee la conversación y actualiza los datos del contacto.',
           'Pausá o reactivá el bot en un chat puntual cuando un asesor toma la conversación.',
           'Campañas activas: seguimiento de cada pauta y de los leads que entran por ella.',
         ],
       },
       {
-        title: 'Búsqueda y presentación',
+        title: 'Búsqueda multiportal',
         items: [
-          'Copiloto IA: "buscame casas en City Bell hasta 150 mil dólares". Lanza la búsqueda, te avisa cómo va y te resume los resultados.',
+          'Zonaprop, Argenprop, MercadoLibre, InmoBúsqueda y RE/MAX a la vez, con un solo pedido.',
+          'Copiloto IA: "buscame casas en City Bell hasta 150 mil dólares". Lanza la búsqueda y te resume los resultados.',
           'Zonas dibujadas en el mapa y guardadas para reusar, incluidos barrios cerrados.',
+          'Inventario unificado: un aviso es una sola tarjeta, aunque esté en varios portales o cambie de precio.',
+          'Galería de fotos, mapa y filtros por zona, portal, operación y tipo.',
           'Indicadores en cada tarjeta: nueva, mucho tiempo publicada, baja o suba de precio y marcas del equipo.',
-          'Fichas profesionales con tu marca y sin datos del portal de origen, ordenadas en carpetas con estado "faltan enviar".',
-          'Selecciones compartibles por link, con mapa y filtros. Te enterás cuándo el cliente la abrió y cuántas veces volvió.',
+        ],
+      },
+      {
+        title: 'Presentación al cliente',
+        items: [
+          'Fichas profesionales con tu marca y sin datos del portal de origen.',
+          'Fichas ordenadas en carpetas, con el estado "faltan enviar".',
+          'Selecciones de varias propiedades compartibles por link, con mapa y filtros.',
+          'Te enterás cuándo el cliente abrió la selección y cuántas veces volvió.',
         ],
       },
     ],
@@ -93,29 +106,32 @@ const plans: Plan[] = [
       {
         title: 'Agenda',
         items: [
-          'Google Calendar por asesor: el bot agenda visitas y llamadas solo, con disponibilidad real, duración, márgenes entre citas y horarios por día.',
-          'Tipos de evento configurables (visita, llamada, tasación…), cada uno con su responsable.',
+          'Google Calendar por asesor: el bot agenda visitas y llamadas solo, con disponibilidad real.',
+          'Duración, márgenes entre citas y horarios por día configurables.',
+          'Tipos de evento (visita, llamada, tasación…), cada uno con su responsable.',
         ],
       },
       {
         title: 'Matching con todo el mercado',
         items: [
-          'Rueda de búsquedas: cargás lo que buscan tus clientes (también por CSV) y el sistema encuentra propiedades compatibles con puntaje, de tu cartera y de los portales. Muestra los "casi matches" y avisa cuando aparece algo nuevo.',
+          'Rueda de búsquedas: cargás lo que buscan tus clientes (también por CSV) y el sistema les encuentra propiedades con puntaje.',
+          'Muestra los "casi matches" y avisa cuando aparecen propiedades nuevas.',
           'Sumá como fuente la web de cualquier inmobiliaria tradicional.',
-          'Bot de limpieza programable (cada 7 días, 30 o cuando elijas): borra avisos vendidos o dados de baja y deja registro. Si un portal no responde, no borra nada.',
+          'Bot de limpieza programable: borra avisos vendidos o dados de baja y deja registro. Si un portal no responde, no borra nada.',
         ],
       },
       {
         title: 'Inteligencia del equipo',
         items: [
           'Asistente interno con IA que conoce tu cartera, tus leads y tu información.',
-          'Base de conocimiento propia: documentos y políticas que usan el bot y el asistente para responder.',
+          'Base de conocimiento propia: documentos y políticas que usan el bot y el asistente.',
+          'Búsqueda semántica: encontrá propiedades por descripción, no solo por filtros.',
         ],
       },
       {
         title: 'Métricas y control',
         items: [
-          'Panel de métricas con contraseña aparte: conversión de leads, actividad, búsquedas, tamaño del inventario y actividad por zona, también por carpeta.',
+          'Panel de métricas con contraseña aparte: conversión, actividad, búsquedas, inventario y actividad por zona.',
           'Historial de búsquedas guardado en carpetas.',
           'Control del gasto de IA y del sistema, por servicio y mes a mes.',
         ],
@@ -196,58 +212,53 @@ function PlanCard({ plan }: { plan: Plan }) {
 // `from` = index of the first plan that includes the feature (0 Esencial, 1 Profesional, 2 Premium).
 const comparison: { title: string; rows: { label: string; from: number }[] }[] = [
   {
-    title: 'Leads y WhatsApp',
+    title: 'Agente de IA y CRM',
     rows: [
+      { label: 'Agente de IA en WhatsApp 24/7 que califica y mueve leads', from: 0 },
       { label: 'Kanban de leads con columnas propias', from: 0 },
       { label: 'Vista de tabla con filtros', from: 0 },
       { label: 'Bandeja de WhatsApp integrada', from: 0 },
       { label: 'Ficha de cada lead', from: 0 },
+      { label: 'Catálogo de propiedades', from: 0 },
       { label: 'Agrupación de campañas por propiedad', from: 0 },
       { label: 'Acceso con contraseña para el equipo', from: 0 },
     ],
   },
   {
-    title: 'Propiedades y portales',
+    title: 'Seguimiento con IA',
     rows: [
-      { label: 'Búsqueda multiportal (Zonaprop, Argenprop, ML, InmoBúsqueda, RE/MAX)', from: 0 },
-      { label: 'Inventario unificado sin duplicados', from: 0 },
-      { label: 'Fotos, mapa y filtros combinables', from: 0 },
-      { label: 'Zonas dibujadas en el mapa y barrios cerrados', from: 1 },
-      { label: 'Indicadores de precio y antigüedad del aviso', from: 1 },
-      { label: 'Fuentes propias: webs de inmobiliarias', from: 2 },
-      { label: 'Bot de limpieza de avisos vendidos o dados de baja', from: 2 },
-    ],
-  },
-  {
-    title: 'Inteligencia artificial',
-    rows: [
-      { label: 'Agente de IA en WhatsApp 24/7', from: 1 },
       { label: 'Seguimientos automáticos en varios toques', from: 1 },
       { label: 'Automatizaciones con plantillas a medida', from: 1 },
       { label: 'Sugerencia de respuesta en cada chat', from: 1 },
       { label: 'Re-análisis del lead con IA', from: 1 },
       { label: 'Pausar o reactivar el bot por contacto', from: 1 },
-      { label: 'Copiloto IA para buscar en lenguaje natural', from: 1 },
-      { label: 'Asistente interno que conoce tu cartera', from: 2 },
-      { label: 'Base de conocimiento propia', from: 2 },
+      { label: 'Campañas activas por pauta publicitaria', from: 1 },
     ],
   },
   {
-    title: 'Clientes y ventas',
+    title: 'Búsqueda y presentación',
     rows: [
-      { label: 'Campañas activas por pauta publicitaria', from: 1 },
+      { label: 'Búsqueda en 5 portales a la vez', from: 1 },
+      { label: 'Copiloto IA en lenguaje natural', from: 1 },
+      { label: 'Zonas dibujadas en el mapa y barrios cerrados', from: 1 },
+      { label: 'Inventario unificado sin duplicados', from: 1 },
+      { label: 'Indicadores de precio y antigüedad del aviso', from: 1 },
       { label: 'Fichas con tu marca, en carpetas', from: 1 },
       { label: 'Selecciones por link con aviso de apertura', from: 1 },
-      { label: 'Rueda de búsquedas (matching) con todo el mercado', from: 2 },
-      { label: 'Agenda con Google Calendar por asesor', from: 2 },
-      { label: 'Tipos de evento con responsable', from: 2 },
     ],
   },
   {
-    title: 'Métricas y control',
+    title: 'Piloto automático',
     rows: [
+      { label: 'Agenda con Google Calendar por asesor', from: 2 },
+      { label: 'Tipos de evento con responsable', from: 2 },
+      { label: 'Rueda de búsquedas (matching) con todo el mercado', from: 2 },
+      { label: 'Webs de inmobiliarias como fuente', from: 2 },
+      { label: 'Bot de limpieza de avisos', from: 2 },
+      { label: 'Asistente interno y base de conocimiento', from: 2 },
+      { label: 'Búsqueda semántica', from: 2 },
       { label: 'Panel de métricas e historial de búsquedas', from: 2 },
-      { label: 'Control del gasto de IA y del sistema', from: 2 },
+      { label: 'Control del gasto de IA', from: 2 },
     ],
   },
 ]
